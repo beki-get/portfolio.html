@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bereket Getaye – Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f8f8f7;
+    --bg-card: #ffffff;
+    --text: #1a1a18;
+    --text-muted: #6b6b67;
+    --text-light: #9e9e99;
+    --border: #e4e4e0;
+    --border-soft: #efefec;
+    --accent: #1d6a4a;
+    --accent-soft: #e6f4ee;
+    --accent-mid: #2d9a6d;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+    --radius: 8px;
+    --radius-lg: 14px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* LAYOUT */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section { padding: 80px 0; }
+  section + section { border-top: 1px solid var(--border-soft); }
+
+  /* HERO */
+  #hero {
+    padding: 100px 0 80px;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+  .hero-name {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    letter-spacing: -0.3px;
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 540px;
+    line-height: 1.75;
+    margin-bottom: 36px;
+  }
+  .hero-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1.5px solid transparent;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+  .btn-primary:hover { background: #2d2d2b; border-color: #2d2d2b; }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-outline:hover { border-color: var(--text-muted); background: var(--bg-soft); }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    max-width: 500px;
+    line-height: 1.65;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text strong { color: var(--text); font-weight: 500; }
+  .about-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+  .about-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 18px;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 14px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--text-muted); }
+  .info-value { font-weight: 500; color: var(--text); text-align: right; }
+  .status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .skill-group {
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .skill-group-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 16px;
+  }
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .skill-chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .skill-chip.primary {
+    background: var(--accent-soft);
+    border-color: #b2dbc8;
+    color: var(--accent);
+  }
+
+  /* PROJECTS */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    background: var(--bg-card);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .project-card:hover {
+    border-color: #c5c5c0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    gap: 16px;
+  }
+  .project-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .project-links {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .project-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 6px;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .project-link:hover {
+    color: var(--text);
+    border-color: var(--text-muted);
+    background: var(--bg-soft);
+  }
+  .project-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .project-backend-note {
+    background: var(--accent-soft);
+    border: 1px solid #b2dbc8;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--accent);
+    line-height: 1.6;
+  }
+  .project-backend-note strong { font-weight: 600; }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: 5px;
+    color: var(--text-muted);
+  }
+  .badge-personal {
+    font-size: 11px;
+    font-weight: 500;
+    background: #fef9ec;
+    border: 1px solid #f5dfa0;
+    color: #92670a;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  /* EDUCATION */
+  .edu-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .edu-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+  .edu-degree {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+  }
+  .edu-school {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .edu-detail {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 12px;
+    display: inline-block;
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .contact-item {
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-item:hover {
+    border-color: #c5c5c0;
+    background: var(--bg-card);
+  }
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+  .contact-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border-soft);
+    padding: 32px 0;
+    text-align: center;
+  }
+  .footer-inner {
+    font-size: 13px;
+    color: var(--text-light);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .container { padding: 0 1.25rem; }
+    section { padding: 60px 0; }
+    #hero { padding: 70px 0 60px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .project-header { flex-direction: column; }
+    .hero-name { letter-spacing: -1px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">bereket.dev</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Available for work</p>
+    <h1 class="hero-name">Bereket Getaye</h1>
+    <p class="hero-title">Backend Developer — Node.js &amp; JavaScript</p>
+    <p class="hero-desc">
+      I build backend systems using Node.js, Express, and MongoDB. REST APIs, database design, authentication, third-party integrations. Currently finishing my CS degree and looking for my first real-world role.
+    </p>
+    <div class="hero-stack">
+      <span class="stack-tag">Node.js</span>
+      <span class="stack-tag">Express.js</span>
+      <span class="stack-tag">MongoDB</span>
+      <span class="stack-tag">PostgreSQL</span>
+      <span class="stack-tag">REST APIs</span>
+      <span class="stack-tag">JWT Auth</span>
+      <span class="stack-tag">Docker</span>
+      <span class="stack-tag">Redis</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">See my projects</a>
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Who I am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a backend developer based in Addis Ababa, Ethiopia. I graduated with a B.Sc. in Computer Science from the University of Gondar in July 2025, and have spent the last two years building backend systems — real projects I designed, built, and deployed myself.
+        </p>
+        <p>
+          My focus is the JavaScript ecosystem: Node.js, Express, MongoDB, PostgreSQL. I understand REST API design, authentication flows, database modeling, and how to integrate third-party services like Stripe and messaging APIs.
+        </p>
+        <p>
+          I care about writing backend code that actually works in production — proper error handling, clean data models, and APIs that make sense to whoever uses them. I'm actively looking for a role, freelance or full-time, where I can do that work.
+        </p>
+      </div>
+      <div class="about-card">
+        <p class="about-card-title">Quick facts</p>
+        <div class="info-row">
+          <span class="info-label">Location</span>
+          <span class="info-value">Addis Ababa, Ethiopia</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Focus</span>
+          <span class="info-value">Backend / Node.js</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Degree</span>
+          <span class="info-value">B.Sc. CS — UoG ✓</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Experience</span>
+          <span class="info-value">Personal projects, 2 yrs</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Status</span>
+          <span class="info-value"><span class="status-dot"></span>Open to work</span>
+        </div>
+        <div style="margin-top: 20px;">
+          <a href="https://github.com/beki-get" target="_blank" class="btn btn-outline" style="width: 100%; justify-content: center; font-size: 13px;">View GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Skills</p>
+    <h2 class="section-title">What I work with</h2>
+    <p class="section-sub">The tools and technologies I've used to build real projects. I'm strongest in the Node.js backend ecosystem.</p>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <p class="skill-group-title">Backend — primary focus</p>
+        <div class="skill-list">
+          <span class="skill-chip primary">Node.js</span>
+          <span class="skill-chip primary">Express.js</span>
+          <span class="skill-chip primary">REST APIs</span>
+          <span class="skill-chip primary">JWT Auth</span>
+          <span class="skill-chip primary">Socket.io</span>
+          <span class="skill-chip primary">Redis</span>
+          <span class="skill-chip primary">GraphQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Databases</p>
+        <div class="skill-list">
+          <span class="skill-chip primary">MongoDB</span>
+          <span class="skill-chip primary">PostgreSQL</span>
+          <span class="skill-chip">MySQL</span>
+          <span class="skill-chip">Supabase</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Frontend — supporting</p>
+        <div class="skill-list">
+          <span class="skill-chip">React</span>
+          <span class="skill-chip">Next.js</span>
+          <span class="skill-chip">TypeScript</span>
+          <span class="skill-chip">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Infrastructure &amp; tools</p>
+        <div class="skill-list">
+          <span class="skill-chip">Docker</span>
+          <span class="skill-chip">Git</span>
+          <span class="skill-chip">Vercel</span>
+          <span class="skill-chip">Stripe API</span>
+          <span class="skill-chip">OpenAI API</span>
+          <span class="skill-chip">Twilio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">Things I've built</h2>
+    <p class="section-sub">All personal projects — no client work yet. Built and deployed by me to learn real backend engineering.</p>
+    <div class="projects-list">
+
+      <!-- Project 1 -->
+      <div class="project-card">
+        <div class="project-header">
+          <h3 class="project-name">Invoice Management API</h3>
+          <div class="project-links">
+            <span class="badge-personal">Backend focus</span>
+            <a href="https://github.com/beki-get/billing-manager-backend" target="_blank" class="project-link">Code →</a>
+          </div>
+        </div>
+        <p class="project-desc">A RESTful API for invoice management — create, update, and track invoices with payment status. Built end-to-end: auth, data modeling, and status tracking.</p>
+        <div class="project-backend-note">
+          <strong>Backend detail:</strong> JWT authentication with role-based access, MongoDB schema with invoice lifecycle states (draft → sent → paid → overdue), Socket.io for real-time status updates, and a reporting endpoint that aggregates payment summaries per client.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">JWT</span>
+          <span class="tag">Socket.io</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card">
+        <div class="project-header">
+          <h3 class="project-name">E-Commerce Platform</h3>
+          <div class="project-links">
+            <a href="https://ecommerce-frontend-9kyz.onrender.com/" target="_blank" class="project-link">Demo →</a>
+            <a href="https://github.com/beki-get/ecommerce" target="_blank" class="project-link">Code →</a>
+          </div>
+        </div>
+        <p class="project-desc">Full-stack e-commerce with product catalog, cart, checkout, and admin dashboard. Stripe handles payments. Frontend built with Next.js.</p>
+        <div class="project-backend-note">
+          <strong>Backend detail:</strong> Stripe Checkout integration with webhook handler for payment confirmation, inventory management with stock-check middleware, and a protected admin API for product and order management.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Stripe</span>
+          <span class="tag">JWT</span>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card">
+        <div class="project-header">
+          <h3 class="project-name">AI Chat Application</h3>
+          <div class="project-links">
+            <a href="https://ai-assistant-l9lxnnj9k-berekets-projects-3abd8483.vercel.app/" target="_blank" class="project-link">Demo →</a>
+            <a href="https://github.com/beki-get/Ai-assistant" target="_blank" class="project-link">Code →</a>
+          </div>
+        </div>
+        <p class="project-desc">A chat application that connects to OpenAI's API, with real-time messaging via WebSockets.</p>
+        <div class="project-backend-note">
+          <strong>Backend detail:</strong> Streaming responses from OpenAI API piped through WebSocket connection, Redis for session caching and message history, and rate-limiting middleware to control API costs.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">OpenAI API</span>
+          <span class="tag">WebSocket</span>
+          <span class="tag">Redis</span>
+          <span class="tag">Next.js</span>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-card">
+        <div class="project-header">
+          <h3 class="project-name">E-Learning Platform Backend</h3>
+          <div class="project-links">
+            <a href="https://github.com/beki-get/elearningbackend" target="_blank" class="project-link">Code →</a>
+          </div>
+        </div>
+        <p class="project-desc">Backend API for a course platform with user enrollment, progress tracking, and content delivery.</p>
+        <div class="project-backend-note">
+          <strong>Backend detail:</strong> TypeScript + Node.js with PostgreSQL, enrollment and progress tracking data model, protected course content routes, and a basic admin API for course management.
+        </div>
+        <div class="project-tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Express</span>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card">
+        <div class="project-header">
+          <h3 class="project-name">Lead Tracking Dashboard</h3>
+          <div class="project-links">
+            <a href="https://lead-capture-two.vercel.app/" target="_blank" class="project-link">Demo →</a>
+            <a href="https://github.com/beki-get/lead-capture" target="_blank" class="project-link">Code →</a>
+          </div>
+        </div>
+        <p class="project-desc">A dashboard that tracks leads, visualizes funnel stages, and displays source analytics. Mostly frontend on this one — included to show range.</p>
+        <div class="project-tags">
+          <span class="tag">Next.js</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tailwind</span>
+          <span class="tag">Framer Motion</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <p class="section-label">Education</p>
+    <h2 class="section-title">Background</h2>
+    <p class="section-sub" style="margin-bottom: 32px;">My formal CS training alongside 2 years of self-directed backend projects.</p>
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <p class="edu-degree">B.Sc. Computer Science</p>
+        <p class="edu-school">University of Gondar — Gondar, Ethiopia</p>
+        <p class="edu-detail">
+          Studied algorithms, data structures, system design, databases, and software engineering. Built backend systems as personal projects throughout the program, including an automated billing system in Node.js + MongoDB.
+        </p>
+        <span class="edu-year">Graduated July 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Let's talk</h2>
+    <p class="section-sub">Looking for a backend developer for a project, freelance work, or a junior role? I'm open and responding. I'm also happy to just connect on LinkedIn.</p>
+    <div class="contact-grid">
+      <a href="mailto:bereketgetayea@gmail.com" class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <p class="contact-label">Email</p>
+          <p class="contact-value">bereketgetayea@gmail.com</p>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/bereket-getaye/" target="_blank" class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div>
+          <p class="contact-label">LinkedIn</p>
+          <p class="contact-value">bereket-getaye</p>
+        </div>
+      </a>
+      <a href="https://github.com/beki-get" target="_blank" class="contact-item">
+        <div class="contact-icon">🐙</div>
+        <div>
+          <p class="contact-label">GitHub</p>
+          <p class="contact-value">beki-get</p>
+        </div>
+      </a>
+      <a href="tel:+251965482363" class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <p class="contact-label">Phone / WhatsApp</p>
+          <p class="contact-value">+251 965 482 363</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p class="footer-inner">Bereket Getaye · Backend Developer · Addis Ababa, Ethiopia</p>
+  </div>
+</footer>
+
+</body>
+</html>
